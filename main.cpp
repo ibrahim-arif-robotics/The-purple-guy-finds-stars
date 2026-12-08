@@ -10,6 +10,7 @@ float speed = 20.0f;
 float jumpforce = -400.0f;
 float g = 980.0f;
 bool ground = false;
+int jump = 0;
 Rectangle grond = {0, 500, 800, 100};
 int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
@@ -20,29 +21,33 @@ int main() {
     Vector2 plyerpos = {100,400};
     //the main while loopy hing
         while (!WindowShouldClose()) {
-         float dt = GetFrameTime();
-         velocity.y += g* dt;
-         plyerpos.y += velocity.y * dt;
-          if (CheckCollisionRecs(hitbox,grond)) {
-            plyerpos.y = grond.y - hitbox.height;
-            velocity.y  = 0;
-            ground = true;
-        }
-          hitbox.y = plyerpos.y;
+            ground = false;
+            float dt = GetFrameTime();
+            velocity.y += g* dt;
+            plyerpos.y += velocity.y * dt;
+            if (CheckCollisionRecs(hitbox,grond)) {
+                plyerpos.y = grond.y - hitbox.height;
+                velocity.y  = 0;
+                ground = true;
+                jump = 0;
+            }
+            hitbox.y = plyerpos.y;
             //some movement
-         if (IsKeyDown(KEY_D))plyerpos.x += speed;
-         if (IsKeyDown(KEY_A))plyerpos.x -= speed;
-         if (IsKeyDown(KEY_SPACE))
-             velocity.y = jumpforce;
-             ground = false;
-          hitbox.x = plyerpos.x;
-          hitbox.y = plyerpos.y;
-          if (hitbox.x<0) hitbox.x = 0;
-          if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.width;
-          if (hitbox.y + hitbox.height >screenheight) hitbox.y = screenheight - hitbox.height;
-          if (hitbox.x<0) hitbox.x = 0;
-          plyerpos.x = hitbox.x;
-          plyerpos.y  = hitbox.y ;
+            if (IsKeyDown(KEY_D))plyerpos.x += speed;
+            if (IsKeyDown(KEY_A))plyerpos.x -= speed;
+            ground = false;
+            hitbox.x = plyerpos.x;
+            hitbox.y = plyerpos.y;
+            if (hitbox.x<0) hitbox.x = 0;
+            if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.width;
+            if (hitbox.y + hitbox.height >screenheight) hitbox.y = screenheight - hitbox.height;
+            if (hitbox.x<0) hitbox.x = 0;
+            plyerpos.x = hitbox.x;
+            plyerpos.y  = hitbox.y ;
+            if (IsKeyPressed(KEY_SPACE) && jump < 3)
+                velocity.y = jumpforce;
+                jump++;
+
             BeginDrawing();
             ClearBackground(SKYBLUE);
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
