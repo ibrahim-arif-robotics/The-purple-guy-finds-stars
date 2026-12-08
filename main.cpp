@@ -7,8 +7,8 @@ const int screenheight = 600;
 const int FPS =  60;
 Vector2 velocity = {0.0f,0.0f};
 float speed = 20.0f;
-float jumpforce = -50.0f;
-float g = 9.8f;
+float jumpforce = -400.0f;
+float g = 980.0f;
 bool ground = false;
 Rectangle grond = {0, 500, 800, 100};
 int main() {
@@ -17,27 +17,32 @@ int main() {
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     SetTargetFPS(FPS);
     Rectangle hitbox = {100,300,123,124};
-    Vector2 plyerpos = {100,300};
+    Vector2 plyerpos = {100,400};
     //the main while loopy hing
         while (!WindowShouldClose()) {
-         velocity.y += g;
-         plyerpos.y += velocity.y;
+         float dt = GetFrameTime();
+         velocity.y += g* dt;
+         plyerpos.y += velocity.y * dt;
           if (CheckCollisionRecs(hitbox,grond)) {
             plyerpos.y = grond.y - hitbox.height;
             velocity.y  = 0;
+            ground = true;
         }
+          hitbox.y = plyerpos.y;
             //some movement
          if (IsKeyDown(KEY_D))plyerpos.x += speed;
          if (IsKeyDown(KEY_A))plyerpos.x -= speed;
-         if (IsKeyDown(KEY_SPACE))plyerpos.y -= jumpforce;
+         if (IsKeyDown(KEY_SPACE))
+             velocity.y = jumpforce;
+             ground = false;
           hitbox.x = plyerpos.x;
           hitbox.y = plyerpos.y;
           if (hitbox.x<0) hitbox.x = 0;
-          if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.x;
+          if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.width;
           if (hitbox.y + hitbox.height >screenheight) hitbox.y = screenheight - hitbox.height;
           if (hitbox.x<0) hitbox.x = 0;
-          hitbox.x = plyerpos.x;
-          hitbox.y = plyerpos.y;
+          plyerpos.x = hitbox.x;
+          plyerpos.y  = hitbox.y ;
             BeginDrawing();
             ClearBackground(SKYBLUE);
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
