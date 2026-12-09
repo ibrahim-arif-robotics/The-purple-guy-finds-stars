@@ -19,7 +19,7 @@ Rectangle coin = {300,400,40,30};
 float contimer  = 0;
 bool coinstatus = true;
 int coinscollected = 0;
-Rectangle coinhit = {300,400,40,30};
+Rectangle coinhit = {300,400,20,20};
 int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0.png");
@@ -37,14 +37,14 @@ int main() {
         plyerpos.y += velocity.y * dt;
         hitbox.y = plyerpos.y;
         gametimer += dt;
-            if (CheckCollisionRecs(hitbox,grond)) {
+        if (CheckCollisionRecs(hitbox,grond)) {
             plyerpos.y = grond.y - hitbox.height;
             velocity.y  = 0;
             ground = true;
             jump = 0;
         }
         warning += dt;
-            //some movement
+        //some movement
         if (IsKeyDown(KEY_D))plyerpos.x += speed;
         if (IsKeyDown(KEY_A))plyerpos.x -= speed;
         contimer += dt;
@@ -72,9 +72,10 @@ int main() {
         if (hitbox.x<0) hitbox.x = 0;
         plyerpos.x = hitbox.x;
         plyerpos.y  = hitbox.y ;
-        if (IsKeyPressed(KEY_SPACE) && jump < 3)
+        if (IsKeyPressed(KEY_SPACE) && jump < 2) {
             velocity.y = jumpforce;
-        jump++;
+            jump++;
+        }
         BeginDrawing();
         if (warning <8) {
             ClearBackground(BLACK);
