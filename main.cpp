@@ -23,7 +23,7 @@ int coinscollected = 0;
 Rectangle coinhit = {300,400,20,20};
 int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
-    Texture2D purpleguy = LoadTexture("assets/pixil-frame-0.png");
+    Texture2D purpleguy = LoadTexture("assets/pixil-frame-0 (1).png");
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     SetTargetFPS(FPS);
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame2 (1).png");
@@ -63,8 +63,9 @@ int main() {
         hitbox.x = plyerpos.x;
         hitbox.y = plyerpos.y;
         // platform and player collison checker thingy
-        if (CheckCollisionRecs(hitbox,lonelyplatform)) {
-            plyerpos.y = lonelyplatform.y - hitbox.height;
+        if (velocity.y> 0 && hitbox.y+ hitbox.height >= 300 && CheckCollisionRecs(hitbox,lonelyplatform)) {
+            plyerpos.y = 300  - hitbox.height;
+            hitbox.y = plyerpos.y;
             velocity.y  = 0;
            ground = true;
             jump = 0;
@@ -85,7 +86,7 @@ int main() {
             jump++;
         }
         BeginDrawing();
-        if (warning <8) {
+        if (warning <1) {
             ClearBackground(BLACK);
             DrawText("WARNING ",90,200,60,RED);
             DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
@@ -98,6 +99,7 @@ int main() {
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
             DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
             DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+            DrawRectangleLinesEx(hitbox, 2, RED);
             DrawRectangleRec(lonelyplatform, MAROON);
             if (coinstatus == true ) {
                 DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
