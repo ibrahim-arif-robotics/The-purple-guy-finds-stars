@@ -17,7 +17,7 @@ int main() {
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0.png");
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     SetTargetFPS(FPS);
-    Rectangle hitbox = {100,300,123,124};
+    Rectangle hitbox = {200,500,120,182};
     Vector2 plyerpos = {100,400};
     //the main while loopy hing
         while (!WindowShouldClose()) {
@@ -50,6 +50,7 @@ int main() {
 
             BeginDrawing();
             ClearBackground(SKYBLUE);
+            DrawRectangle(grond,ORANGE);
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
             DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
 
