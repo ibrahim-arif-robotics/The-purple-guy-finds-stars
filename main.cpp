@@ -25,17 +25,18 @@ int main() {
             float dt = GetFrameTime();
             velocity.y += g* dt;
             plyerpos.y += velocity.y * dt;
+            hitbox.y = plyerpos.y;
             if (CheckCollisionRecs(hitbox,grond)) {
                 plyerpos.y = grond.y - hitbox.height;
                 velocity.y  = 0;
                 ground = true;
                 jump = 0;
             }
-            hitbox.y = plyerpos.y;
+
             //some movement
             if (IsKeyDown(KEY_D))plyerpos.x += speed;
             if (IsKeyDown(KEY_A))plyerpos.x -= speed;
-            ground = false;
+
             hitbox.x = plyerpos.x;
             hitbox.y = plyerpos.y;
             if (hitbox.x<0) hitbox.x = 0;
@@ -50,7 +51,7 @@ int main() {
 
             BeginDrawing();
             ClearBackground(SKYBLUE);
-            DrawRectangle(grond,ORANGE);
+            DrawRectangleRec(grond,ORANGE);
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
             DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
 
