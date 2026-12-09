@@ -29,7 +29,6 @@ int main() {
     Texture2D cointt = LoadTexture("assets/coins.png");
     Rectangle hitbox = {200,500,120,182};
     Vector2 plyerpos = {100,400};
-
     //the main while loopy hing
     while (!WindowShouldClose()) {
         ground = false;
@@ -44,8 +43,8 @@ int main() {
             ground = true;
             jump = 0;
         }
-
-        //some movement
+        warning += dt;
+            //some movement
         if (IsKeyDown(KEY_D))plyerpos.x += speed;
         if (IsKeyDown(KEY_A))plyerpos.x -= speed;
         contimer += dt;
@@ -77,17 +76,23 @@ int main() {
             velocity.y = jumpforce;
         jump++;
         BeginDrawing();
-        DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
-        DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
-        ClearBackground(SKYBLUE);
-        DrawRectangleRec(grond,ORANGE);
-        DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
-        DrawText(TextFormat("%i",coinscollected),600,60,20,YELLOW);
-        DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
-        if (coinstatus == true ) {
-            DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+        if (warning <8) {
+            ClearBackground(BLACK);
+            DrawText("WARNING ",90,200,60,RED);
+            DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
         }
-
+        else {
+            DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
+            DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
+            ClearBackground(SKYBLUE);
+            DrawRectangleRec(grond,ORANGE);
+            DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
+            DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
+            DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+            if (coinstatus == true ) {
+                DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+            }
+        }
 
         EndDrawing();
     }
