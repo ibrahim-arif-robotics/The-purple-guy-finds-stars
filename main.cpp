@@ -9,7 +9,9 @@ Vector2 velocity = {0.0f,0.0f};
 float speed = 5.0f;
 float jumpforce = -600.0f;
 float g = 980.0f;
+float warning = 0;
 bool ground = false;
+float gametimer = 0;
 int jump = 0;
 Rectangle grond = {0, 500, 800, 100};
 //coin stuff initializiation
@@ -35,7 +37,8 @@ int main() {
         velocity.y += g* dt;
         plyerpos.y += velocity.y * dt;
         hitbox.y = plyerpos.y;
-        if (CheckCollisionRecs(hitbox,grond)) {
+        gametimer += dt;
+            if (CheckCollisionRecs(hitbox,grond)) {
             plyerpos.y = grond.y - hitbox.height;
             velocity.y  = 0;
             ground = true;
@@ -74,11 +77,12 @@ int main() {
             velocity.y = jumpforce;
         jump++;
         BeginDrawing();
-        DrawText("cOlLeCT 25  STARS!!!!!!!!",570.30,30,YELLOW);
+        DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
+        DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
         ClearBackground(SKYBLUE);
         DrawRectangleRec(grond,ORANGE);
         DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
-        DrawText(gmaefont,coinscollected,600,60,20);
+        DrawText(TextFormat("%i",coinscollected),600,60,20,YELLOW);
         DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
         if (coinstatus == true ) {
             DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
