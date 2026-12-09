@@ -14,6 +14,7 @@ bool ground = false;
 float gametimer = 0;
 int jump = 0;
 Rectangle grond = {0, 500, 800, 100};
+Rectangle lonelyplatform = {300,300,100,20};
 //coin stuff initializiation
 Rectangle coin = {300,400,40,30};
 float contimer  = 0;
@@ -61,6 +62,13 @@ int main() {
         }
         hitbox.x = plyerpos.x;
         hitbox.y = plyerpos.y;
+        // platform and player collison checker thingy
+        if (CheckCollisionRecs(hitbox,lonelyplatform)) {
+            plyerpos.y = lonelyplatform.y - hitbox.height;
+            velocity.y  = 0;
+           ground = true;
+            jump = 0;
+        }
         if (coinstatus == true && CheckCollisionRecs(hitbox, coinhit)) {
             coinscollected++;
             coinstatus   = false;
@@ -83,13 +91,14 @@ int main() {
             DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
         }
         else {
+            ClearBackground(SKYBLUE);
             DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
             DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
-            ClearBackground(SKYBLUE);
             DrawRectangleRec(grond,ORANGE);
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
             DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
             DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+            DrawRectangleRec(lonelyplatform, MAROON);
             if (coinstatus == true ) {
                 DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
             }
