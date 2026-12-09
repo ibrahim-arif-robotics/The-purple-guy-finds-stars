@@ -29,58 +29,62 @@ int main() {
     Vector2 plyerpos = {100,400};
 
     //the main while loopy hing
-        while (!WindowShouldClose()) {
-            ground = false;
-            float dt = GetFrameTime();
-            velocity.y += g* dt;
-            plyerpos.y += velocity.y * dt;
-            hitbox.y = plyerpos.y;
-            if (CheckCollisionRecs(hitbox,grond)) {
-                plyerpos.y = grond.y - hitbox.height;
-                velocity.y  = 0;
-                ground = true;
-                jump = 0;
-            }
-
-            //some movement
-            if (IsKeyDown(KEY_D))plyerpos.x += speed;
-            if (IsKeyDown(KEY_A))plyerpos.x -= speed;
-            contimer += dt;
-
-            if (coinstatus == true && contimer > 3) {
-                contimer = 0;
-                coinstatus  = false;
-
-            }
-            if (coinstatus == false && contimer >=5 ) {
-                coinstatus = true;
-                contimer = 0;
-                coinhit.x = GetRandomValue(40,500);
-                coinhit.y = GetRandomValue(40,500);
-            }
-            hitbox.x = plyerpos.x;
-            hitbox.y = plyerpos.y;
-            if (hitbox.x<0) hitbox.x = 0;
-            if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.width;
-            if (hitbox.y + hitbox.height >screenheight) hitbox.y = screenheight - hitbox.height;
-            if (hitbox.x<0) hitbox.x = 0;
-            plyerpos.x = hitbox.x;
-            plyerpos.y  = hitbox.y ;
-            if (IsKeyPressed(KEY_SPACE) && jump < 3)
-                velocity.y = jumpforce;
-                jump++;
-            BeginDrawing();
-            ClearBackground(SKYBLUE);
-            DrawRectangleRec(grond,ORANGE);
-            DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
-            DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
-
-
-
-            EndDrawing();
-
-
+    while (!WindowShouldClose()) {
+        ground = false;
+        float dt = GetFrameTime();
+        velocity.y += g* dt;
+        plyerpos.y += velocity.y * dt;
+        hitbox.y = plyerpos.y;
+        if (CheckCollisionRecs(hitbox,grond)) {
+            plyerpos.y = grond.y - hitbox.height;
+            velocity.y  = 0;
+            ground = true;
+            jump = 0;
         }
+
+        //some movement
+        if (IsKeyDown(KEY_D))plyerpos.x += speed;
+        if (IsKeyDown(KEY_A))plyerpos.x -= speed;
+        contimer += dt;
+
+        if (coinstatus == true && contimer > 3) {
+            contimer = 0;
+            coinstatus  = false;
+        }
+        if (coinstatus == false && contimer >=5 ) {
+            coinstatus = true;
+            contimer = 0;
+            coinhit.x = GetRandomValue(40,500);
+            coinhit.y = GetRandomValue(40,500);
+        }
+        hitbox.x = plyerpos.x;
+        hitbox.y = plyerpos.y;
+        if (coinstatus == true && CheckCollisionRecs(hitbox, coinhit)) {
+            coinscollected++;
+            coinstatus   = false;
+            contimer  = 0;
+        }
+        if (hitbox.x<0) hitbox.x = 0;
+        if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.width;
+        if (hitbox.y + hitbox.height >screenheight) hitbox.y = screenheight - hitbox.height;
+        if (hitbox.x<0) hitbox.x = 0;
+        plyerpos.x = hitbox.x;
+        plyerpos.y  = hitbox.y ;
+        if (IsKeyPressed(KEY_SPACE) && jump < 3)
+            velocity.y = jumpforce;
+        jump++;
+        BeginDrawing();
+        ClearBackground(SKYBLUE);
+        DrawRectangleRec(grond,ORANGE);
+        DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
+        DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+        if (coinstatus == true ) {
+            DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+        }
+
+
+        EndDrawing();
+    }
     UnloadTexture(purpleguy);
     UnloadFont(gmaefont);
     CloseWindow();
