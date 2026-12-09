@@ -74,9 +74,11 @@ int main() {
             velocity.y = jumpforce;
         jump++;
         BeginDrawing();
+        DrawText("cOlLeCT 25  STARS!!!!!!!!",570.30,30,YELLOW);
         ClearBackground(SKYBLUE);
         DrawRectangleRec(grond,ORANGE);
         DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
+        DrawText(gmaefont,coinscollected,600,60,20);
         DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
         if (coinstatus == true ) {
             DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
