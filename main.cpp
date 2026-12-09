@@ -52,8 +52,8 @@ int main() {
                 coinstatus  = false;
 
             }
-            if (coinstatus == false && contimer >=3 ) {
-                coinstatus = false;
+            if (coinstatus == false && contimer >=5 ) {
+                coinstatus = true;
                 contimer = 0;
                 coinhit.x = GetRandomValue(40,500);
                 coinhit.y = GetRandomValue(40,500);
