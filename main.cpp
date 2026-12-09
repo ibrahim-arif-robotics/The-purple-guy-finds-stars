@@ -12,13 +12,22 @@ float g = 980.0f;
 bool ground = false;
 int jump = 0;
 Rectangle grond = {0, 500, 800, 100};
+//coin stuff initializiation
+Rectangle coin = {300,400,40,30};
+float contimer  = 0;
+bool coinstatus = true;
+int coinscollected = 0;
+Rectangle coinhit = {300,400,40,30};
 int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0.png");
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     SetTargetFPS(FPS);
+    Texture2D elevencoin  = LoadTexture("assets/pixil-frame2 (1).png");
+    Texture2D cointt = LoadTexture("coins.png");
     Rectangle hitbox = {200,500,120,182};
     Vector2 plyerpos = {100,400};
+
     //the main while loopy hing
         while (!WindowShouldClose()) {
             ground = false;
@@ -36,7 +45,19 @@ int main() {
             //some movement
             if (IsKeyDown(KEY_D))plyerpos.x += speed;
             if (IsKeyDown(KEY_A))plyerpos.x -= speed;
+            contimer += dt;
 
+            if (coinstatus == true && contimer > 3) {
+                contimer = 0;
+                coinstatus  = false;
+
+            }
+            if (coinstatus == false && contimer >=3 ) {
+                coinstatus = false;
+                contimer = 0;
+                coinhit.x = GetRandomValue(40,500);
+                coinhit.y = GetRandomValue(40,500);
+            }
             hitbox.x = plyerpos.x;
             hitbox.y = plyerpos.y;
             if (hitbox.x<0) hitbox.x = 0;
@@ -48,7 +69,6 @@ int main() {
             if (IsKeyPressed(KEY_SPACE) && jump < 3)
                 velocity.y = jumpforce;
                 jump++;
-
             BeginDrawing();
             ClearBackground(SKYBLUE);
             DrawRectangleRec(grond,ORANGE);
