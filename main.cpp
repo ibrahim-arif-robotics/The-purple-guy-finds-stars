@@ -24,7 +24,7 @@ int main() {
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     SetTargetFPS(FPS);
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame2 (1).png");
-    Texture2D cointt = LoadTexture("coins.png");
+    Texture2D cointt = LoadTexture("assets/coins.png");
     Rectangle hitbox = {200,500,120,182};
     Vector2 plyerpos = {100,400};
 
@@ -54,8 +54,8 @@ int main() {
         if (coinstatus == false && contimer >=5 ) {
             coinstatus = true;
             contimer = 0;
-            coinhit.x = GetRandomValue(40,500);
-            coinhit.y = GetRandomValue(40,500);
+            coinhit.x = GetRandomValue(40,400);
+            coinhit.y = GetRandomValue(40,400);
         }
         hitbox.x = plyerpos.x;
         hitbox.y = plyerpos.y;
