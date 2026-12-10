@@ -64,6 +64,10 @@ int main() {
             contimer = 0;
             coinhit.x = GetRandomValue(40,400);
             coinhit.y = GetRandomValue(40,400);
+            while (CheckCollisionRecs(lonelyplatform,coinhit)) {
+                coinhit.x = GetRandomValue(40,400);
+                coinhit.y = GetRandomValue(40,400);
+            }
         }
         hitbox.x = plyerpos.x;
         hitbox.y = plyerpos.y;
@@ -117,7 +121,7 @@ int main() {
                 DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                 DrawRectangleRec(lonelyplatform, MAROON);
                 DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
-                DrawText(TextFormat("%i",crankometer),65,400,25,Fade(WHITE,1.0F));
+                DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
                 if (coinstatus == true ) {
                     DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
                 }
