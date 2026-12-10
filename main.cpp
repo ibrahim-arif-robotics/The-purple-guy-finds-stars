@@ -30,6 +30,7 @@ int main() {
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     crank = LoadTexture("assets/dial.png");
     SetTargetFPS(FPS);
+    dice = GetRandomValue(2,7);
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame2 (1).png");
     Texture2D cointt = LoadTexture("assets/coins.png");
     Rectangle hitbox = {200,500,120,182};
@@ -48,7 +49,6 @@ int main() {
             ground = true;
             jump = 0;
         }
-        dice = GetRandomValue(2,7);
         warning += dt;
         //some movement
         if (IsKeyDown(KEY_D))plyerpos.x += speed;
@@ -58,6 +58,7 @@ int main() {
         if (coinstatus == true && contimer > dice) {
             contimer = 0;
             coinstatus  = false;
+            dice = GetRandomValue(2,7);
         }
         if (coinstatus == false && contimer >=3 ) {
             coinstatus = true;
@@ -98,6 +99,8 @@ int main() {
         if (IsKeyPressed(KEY_E) && crankometer < 11) {
             crankometer++;
         }
+        if (crankometer == 11);
+
         BeginDrawing();
         {
             if (warning <6) {
