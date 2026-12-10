@@ -11,6 +11,7 @@ float jumpforce = -600.0f;
 float g = 980.0f;
 float warning = 0;
 bool ground = false;
+float dice = 3.0f;
 float gametimer = 0;
 int jump = 0;
 Rectangle grond = {0, 500, 800, 100};
@@ -21,6 +22,7 @@ float contimer  = 0;
 bool coinstatus = true;
 int coinscollected = 0;
 Rectangle coinhit = {300,400,20,20};
+Texture2D crank;
 int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0 (1).png");
@@ -44,17 +46,18 @@ int main() {
             ground = true;
             jump = 0;
         }
+        dice = GetRandomValue(2,7);
         warning += dt;
         //some movement
         if (IsKeyDown(KEY_D))plyerpos.x += speed;
         if (IsKeyDown(KEY_A))plyerpos.x -= speed;
         contimer += dt;
 
-        if (coinstatus == true && contimer > 3) {
+        if (coinstatus == true && contimer > dice) {
             contimer = 0;
             coinstatus  = false;
         }
-        if (coinstatus == false && contimer >=5 ) {
+        if (coinstatus == false && contimer >=3 ) {
             coinstatus = true;
             contimer = 0;
             coinhit.x = GetRandomValue(40,400);
@@ -86,7 +89,7 @@ int main() {
             jump++;
         }
         BeginDrawing();
-        if (warning <1) {
+        if (warning <6) {
             ClearBackground(BLACK);
             DrawText("WARNING ",90,200,60,RED);
             DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
@@ -109,6 +112,35 @@ int main() {
         EndDrawing();
     }
     UnloadTexture(purpleguy);
-    UnloadFont(gmaefont);
-    CloseWindow();
+    UnloadFont(gmaefont); BeginDrawing();
+    if (warning <6) {
+        ClearBackground(BLACK);
+        DrawText("WARNING ",90,200,60,RED);
+        DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
+    }
+    else  if (coinscollected = 25)
+    {
+        ClearBackground(ORANGE);
+        DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
+    }
+    else{
+        ClearBackground(SKYBLUE);
+        DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
+        DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
+        DrawRectangleRec(grond,ORANGE);
+        DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
+        DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
+        DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+        DrawRectangleRec(lonelyplatform, MAROON);
+        crank = LoadTexture("assets/dial.png")
+        if (coinstatus == true ) {
+            DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+        }
+    }
+
+    EndDrawing();
+UnloadTexture(crank);
+UnloadTexture(purpleguy);
+UnloadFont(gmaefont);
+CloseWindow();
 }
