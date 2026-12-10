@@ -99,8 +99,6 @@ int main() {
         if (IsKeyPressed(KEY_E) && crankometer < 11) {
             crankometer++;
         }
-        if (crankometer == 11);
-
         BeginDrawing();
         {
             if (warning <6) {
@@ -108,25 +106,44 @@ int main() {
                 DrawText("WARNING ",90,200,60,RED);
                 DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
             }
-            else  if (coinscollected >= 25)
+            else
+                if (coinscollected >= 25)
             {
                 ClearBackground(ORANGE);
                 DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
             }
+                 else {
+                if (crankometer ==  11)
+                {
+                    ClearBackground(ColorFromHSV(GetRandomValue(0.0f,360.0f),0.7f,0.7f));
+                    DrawRectangleRec(grond,ColorFromHSV(GetRandomValue(0.0f,360.0f),0.7f,0.7f));
+                    DrawRectangleRec(lonelyplatform, ColorFromHSV(GetRandomValue(0.0f,360.0f),0.7f,0.7f));
+                    DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
+                    DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
+                    DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+                    DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
+                    DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
+                    DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
+                    DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
+                    if (coinstatus == true ) {
+                        DrawTexture(elevencoin,coinhit.x,coinhit.y,WHITE);
+                    }
+                }
             else {
-                ClearBackground(SKYBLUE);
-                DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
-                DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
-                DrawRectangleRec(grond,ORANGE);
-                DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
-                DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
-                DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
-                DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
-                DrawRectangleRec(lonelyplatform, MAROON);
-                DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
-                DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
-                if (coinstatus == true ) {
-                    DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+                    ClearBackground(SKYBLUE);
+                    DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
+                    DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
+                    DrawRectangleRec(grond,ORANGE);
+                    DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
+                    DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
+                    DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
+                    DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+                    DrawRectangleRec(lonelyplatform, MAROON);
+                    DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
+                    DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
+                    if (coinstatus == true ) {
+                        DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+                    }
                 }
             }
             EndDrawing();
