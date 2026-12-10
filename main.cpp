@@ -10,6 +10,7 @@ float speed = 5.0f;
 float jumpforce = -600.0f;
 float g = 980.0f;
 float warning = 0;
+int crankometer = 1;
 bool ground = false;
 float dice = 3.0f;
 float gametimer = 0;
@@ -27,6 +28,7 @@ int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0 (1).png");
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
+    crank = LoadTexture("assets/dial.png");
     SetTargetFPS(FPS);
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame2 (1).png");
     Texture2D cointt = LoadTexture("assets/coins.png");
@@ -70,7 +72,7 @@ int main() {
             plyerpos.y = 300  - hitbox.height;
             hitbox.y = plyerpos.y;
             velocity.y  = 0;
-           ground = true;
+            ground = true;
             jump = 0;
         }
         if (coinstatus == true && CheckCollisionRecs(hitbox, coinhit)) {
@@ -89,59 +91,38 @@ int main() {
             jump++;
         }
         BeginDrawing();
-        if (warning <6) {
-            ClearBackground(BLACK);
-            DrawText("WARNING ",90,200,60,RED);
-            DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
-        }
-        else {
-            ClearBackground(SKYBLUE);
-            DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
-            DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
-            DrawRectangleRec(grond,ORANGE);
-            DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
-            DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
-            DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
-
-            DrawRectangleRec(lonelyplatform, MAROON);
-            if (coinstatus == true ) {
-                DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+        {
+            if (warning <6) {
+                ClearBackground(BLACK);
+                DrawText("WARNING ",90,200,60,RED);
+                DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
             }
-        }
+            else  if (coinscollected >= 25)
+            {
+                ClearBackground(ORANGE);
+                DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
+            }
+            else {
+                ClearBackground(SKYBLUE);
+                DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
+                DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
+                DrawRectangleRec(grond,ORANGE);
+                DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
+                DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
+                DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
+                DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
+                DrawRectangleRec(lonelyplatform, MAROON);
 
-        EndDrawing();
+                if (coinstatus == true ) {
+                    DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
+                }
+            }
+            EndDrawing();
+
+        }
     }
+    UnloadTexture(crank);
     UnloadTexture(purpleguy);
     UnloadFont(gmaefont);
-    if (warning <6) {
-        ClearBackground(BLACK);
-        DrawText("WARNING ",90,200,60,RED);
-        DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
-    }
-    else  if (coinscollected = 25)
-    {
-        ClearBackground(ORANGE);
-        DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
-    }
-    else{
-        ClearBackground(SKYBLUE);
-        DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
-        DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
-        DrawRectangleRec(grond,ORANGE);
-        DrawTexture(crank,20,360,BLUE);
-        DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
-        DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
-        DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
-        DrawRectangleRec(lonelyplatform, MAROON);
-        crank = LoadTexture("assets/dial.png");
-        if (coinstatus == true ) {
-            DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
-        }
-    }
-
-    EndDrawing();
-UnloadTexture(crank);
-UnloadTexture(purpleguy);
-UnloadFont(gmaefont);
-CloseWindow();
+    CloseWindow();
 }
