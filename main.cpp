@@ -102,7 +102,7 @@ int main() {
             DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
             DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
             DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
-            DrawRectangleLinesEx(hitbox, 2, RED);
+
             DrawRectangleRec(lonelyplatform, MAROON);
             if (coinstatus == true ) {
                 DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
@@ -112,7 +112,7 @@ int main() {
         EndDrawing();
     }
     UnloadTexture(purpleguy);
-    UnloadFont(gmaefont); BeginDrawing();
+    UnloadFont(gmaefont);
     if (warning <6) {
         ClearBackground(BLACK);
         DrawText("WARNING ",90,200,60,RED);
@@ -128,11 +128,12 @@ int main() {
         DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
         DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
         DrawRectangleRec(grond,ORANGE);
+        DrawTexture(crank,20,360,BLUE);
         DrawTextEx(gmaefont,"Crank it to 11!!!!!!!!!!!",{230,110},45,3,WHITE);
         DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
         DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
         DrawRectangleRec(lonelyplatform, MAROON);
-        crank = LoadTexture("assets/dial.png")
+        crank = LoadTexture("assets/dial.png");
         if (coinstatus == true ) {
             DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
         }
