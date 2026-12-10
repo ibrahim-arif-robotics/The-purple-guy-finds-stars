@@ -31,7 +31,7 @@ int main() {
     crank = LoadTexture("assets/dial.png");
     SetTargetFPS(FPS);
     dice = GetRandomValue(2,7);
-    Texture2D elevencoin  = LoadTexture("assets/pixil-frame2 (1).png");
+    Texture2D elevencoin  = LoadTexture("assets/pixil-frame-2.png");
     Texture2D cointt = LoadTexture("assets/coins.png");
     Rectangle hitbox = {200,500,120,182};
     Vector2 plyerpos = {100,400};
@@ -115,7 +115,7 @@ int main() {
                  else {
                 if (crankometer ==  11)
                 {
-                    ClearBackground(ColorFromHSV(GetRandomValue(0.0f,360.0f),0.7f,0.7f));
+                    ClearBackground(ColorFromHSV(GetRandomValue(0.0f,360.0f),0.9f,1.0f));
                     DrawRectangleRec(grond,ColorFromHSV(GetRandomValue(0.0f,360.0f),0.7f,0.7f));
                     DrawRectangleRec(lonelyplatform, ColorFromHSV(GetRandomValue(0.0f,360.0f),0.7f,0.7f));
                     DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
@@ -150,6 +150,7 @@ int main() {
 
         }
     }
+    UnloadTexture(elevencoin);
     UnloadTexture(crank);
     UnloadTexture(purpleguy);
     UnloadFont(gmaefont);
