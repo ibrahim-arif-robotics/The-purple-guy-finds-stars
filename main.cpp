@@ -90,7 +90,8 @@ int main() {
             velocity.y = jumpforce;
             jump++;
         }
-        if (IsKeyPresse(KEY_E) && crankometer < 11) {
+        // the logic part fr the dial/crank
+        if (IsKeyPressed(KEY_E) && crankometer < 11) {
             crankometer++;
         }
         BeginDrawing();
@@ -116,6 +117,7 @@ int main() {
                 DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                 DrawRectangleRec(lonelyplatform, MAROON);
                 DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
+                DrawText(TextFormat("%i",crankometer),65,400,25,Fade(WHITE,1.0F));
                 if (coinstatus == true ) {
                     DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
                 }
