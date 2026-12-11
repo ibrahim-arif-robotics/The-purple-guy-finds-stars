@@ -54,8 +54,8 @@ int main() {
         }
         warning += dt;
         //some movement
-        if (IsKeyDown(KEY_D))plyerpos.x += speed;
-        if (IsKeyDown(KEY_A))plyerpos.x -= speed;
+        if (IsKeyDown(KEY_D))plyerpos.x += speed * (crankometer+1)/2;
+        if (IsKeyDown(KEY_A))plyerpos.x -= speed * crankometer/2;
         contimer += dt;
 
         if (coinstatus == true && contimer > dice) {
