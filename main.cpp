@@ -13,6 +13,7 @@ float warning = 0;
 int crankometer = 1;
 bool ground = false;
 float dice = 3.0f;
+float gscroeb = 0.0f;
 float gametimer = 0;
 int jump = 0;
 Rectangle grond = {0, 500, 800, 100};
@@ -33,7 +34,7 @@ int main() {
     dice = GetRandomValue(2,7);
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame-2.png");
     Texture2D cointt = LoadTexture("assets/coins.png");
-    Rectangle hitbox = {200,500,120,182};
+    Rectangle hitbox = {200,500,102,182};
     Vector2 plyerpos = {100,400};
     //the main while loopy hing
     while (!WindowShouldClose()) {
@@ -42,7 +43,9 @@ int main() {
         velocity.y += g* dt;
         plyerpos.y += velocity.y * dt;
         hitbox.y = plyerpos.y;
-        gametimer += dt;
+        if (coinscollected < 25) {
+            gametimer += dt;
+        }
         if (CheckCollisionRecs(hitbox,grond)) {
             plyerpos.y = grond.y - hitbox.height;
             velocity.y  = 0;
@@ -95,9 +98,19 @@ int main() {
             velocity.y = jumpforce;
             jump++;
         }
-        // the logic part fr the dial/crank
+        //
         if (IsKeyPressed(KEY_E) && crankometer < 11) {
             crankometer++;
+        }
+        if (IsKeyPressed(KEY_Q) && crankometer > 1) {
+            crankometer--;
+        }
+        //high score system [part
+        if (coinscollected > 25 && gscroeb == 0) {
+            gscroeb = gametimer;
+        }
+        if (coinscollected > 25 && gametimer < gscroeb ) {
+            gscroeb = gametimer;
         }
         BeginDrawing();
         {
@@ -107,10 +120,10 @@ int main() {
                 DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
             }
             else
-                if (coinscollected >= 25)
-            {
-                ClearBackground(ORANGE);
-                DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
+                if (coinscollected >= 25) {
+                    ClearBackground(ORANGE);
+                    DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
+                    DrawTextEx(gmaefont,TextFormat("%i Highest score:", gscroeb),{600,200},30,8,YELLOW);
             }
                  else {
                 if (crankometer ==  11)
@@ -122,9 +135,11 @@ int main() {
                     DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
                     DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                     DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
-                    DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
+                    DrawText("Btw the E and q key lets you change the dial",20,336,10,BLACK);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
                     DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
+                    DrawText(TextFormat("%i",crankometer),65,400,25,Fade(RED,1.0F));
+
                     if (coinstatus == true ) {
                         DrawTexture(elevencoin,coinhit.x,coinhit.y,WHITE);
                     }
@@ -139,7 +154,7 @@ int main() {
                     DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
                     DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                     DrawRectangleRec(lonelyplatform, MAROON);
-                    DrawText("Btw the E key lets you change the dial",20,336,10,BLACK);
+                    DrawText("Btw the E and q key lets you change the dial",20,336,10,BLACK);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
                     if (coinstatus == true ) {
                         DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
