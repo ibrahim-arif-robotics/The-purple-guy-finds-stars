@@ -7,7 +7,7 @@ const int screenheight = 600;
 const int FPS =  60;
 Vector2 velocity = {0.0f,0.0f};
 float speed = 7.0f;
-float jumpforce = -600.0f;
+float jumpforce = -642.0f;
 float g = 980.0f;
 float warning = 0;
 int crankometer = 1;
@@ -37,6 +37,7 @@ int main() {
     PlayMusicStream(mainmusic);
     SetMusicVolume(mainmusic,1.0f);
     dice = GetRandomValue(2,7);
+    Sound cointerr   = LoadSound("assets/mixkit-space-coin-win-notification-271.wav");
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame-2.png");
     Texture2D cointt = LoadTexture("assets/coins.png");
     Rectangle hitbox = {200,500,102,182};
@@ -68,6 +69,7 @@ int main() {
             contimer = 0;
             coinstatus  = false;
             dice = GetRandomValue(2,7);
+
         }
         if (coinstatus == false && contimer >=3 ) {
             coinstatus = true;
@@ -93,6 +95,7 @@ int main() {
             coinscollected++;
             coinstatus   = false;
             contimer  = 0;
+            PlaySound(cointerr);
         }
         if (hitbox.x<0) hitbox.x = 0;
         if (hitbox.x + hitbox.width > screenwidth) hitbox.x = screenwidth - hitbox.width;
@@ -159,7 +162,7 @@ int main() {
                     DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
                     DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                     DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
-                    DrawText("Btw the E and q key lets you change the dial",20,336,10,BLACK);
+                    DrawText("Btw the E and q key lets you change the dial",20,336,13,BLACK);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
                     DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(RED,1.0F));
@@ -188,6 +191,7 @@ int main() {
             EndDrawing();
 
         }
+    UnloadSound(cointerr);
     UnloadMusicStream(mainmusic);
     UnloadTexture(elevencoin);
     UnloadTexture(crank);
