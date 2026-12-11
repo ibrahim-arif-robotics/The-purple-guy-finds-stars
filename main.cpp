@@ -129,7 +129,7 @@ int main() {
             DrawTextEx(gmaefont,"Find the remaining 25 stars fast ",{248,230},25,5,WHITE);
             DrawTextEx(gmaefont,"to restore its light. ",{235,270},25,5,WHITE);
         }
-         else  if (warning <6) {
+         else  if (warning <8) {
                 ClearBackground(BLACK);
                 DrawText("WARNING ",90,200,60,RED);
                 DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
