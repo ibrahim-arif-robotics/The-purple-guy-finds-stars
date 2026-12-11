@@ -106,10 +106,10 @@ int main() {
             crankometer--;
         }
         //high score system [part
-        if (coinscollected > 25 && gscroeb == 0) {
+        if (coinscollected >=  25 && gscroeb == 0) {
             gscroeb = gametimer;
         }
-        if (coinscollected > 25 && gametimer < gscroeb ) {
+        if (coinscollected >=  25 && gametimer < gscroeb ) {
             gscroeb = gametimer;
         }
         BeginDrawing();
@@ -123,7 +123,8 @@ int main() {
                 if (coinscollected >= 25) {
                     ClearBackground(ORANGE);
                     DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
-                    DrawTextEx(gmaefont,TextFormat("%i click r to replay    Highest score:", gscroeb),{300,200},30,8,YELLOW);
+                    DrawTextEx(gmaefont,TextFormat("%i click r to replay    Highest score:", gscroeb),{300,250},25,3,YELLOW);
+                    DrawTextEx(gmaefont,TextFormat("%i Your time", gametimer),{300,300},25,3,YELLOW);
                     if (IsKeyPressed(KEY_R)) {
                         coinscollected = 0;
                         gametimer = 0;
