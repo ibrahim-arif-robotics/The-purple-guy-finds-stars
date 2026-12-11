@@ -11,6 +11,7 @@ float jumpforce = -600.0f;
 float g = 980.0f;
 float warning = 0;
 int crankometer = 1;
+float timerthreee = 0.0f;
 bool ground = false;
 float dice = 3.0f;
 float gscroeb = 0.0f;
@@ -95,7 +96,7 @@ int main() {
         plyerpos.x = hitbox.x;
         plyerpos.y  = hitbox.y ;
         if (IsKeyPressed(KEY_SPACE) && jump < 2) {
-            velocity.y = jumpforce*(1.0f+ crankometer * 0.5f);
+            velocity.y = jumpforce*(1.0f+ crankometer * 0.05f);
             jump++;
         }
         //
@@ -105,7 +106,8 @@ int main() {
         if (IsKeyPressed(KEY_Q) && crankometer > 1) {
             crankometer--;
         }
-        //high score system [part
+        timerthreee += dt;
+       //high score system [part
         if (coinscollected >=  25 && gscroeb == 0) {
             gscroeb = gametimer;
         }
@@ -113,8 +115,13 @@ int main() {
             gscroeb = gametimer;
         }
         BeginDrawing();
-        {
-            if (warning <6) {
+        if (timerthreee < 4) {
+            ClearBackground(BLACK);
+            DrawText("The Universe is losing its light........",123,130,30,WHITE);
+            DrawTextEx(gmaefont,"Find the remaining 25 stars fast ",{248,230},25,5,WHITE);
+            DrawTextEx(gmaefont,"to restore its light. ",{235,270},25,5,WHITE);
+        }
+         else  if (warning <6) {
                 ClearBackground(BLACK);
                 DrawText("WARNING ",90,200,60,RED);
                 DrawText("this game contains flashing lights and rapidly changing colours ",50,300,20,RED);
@@ -132,6 +139,8 @@ int main() {
                         crankometer =1;
                         warning =6;
                         contimer = 0;
+                        jump = 0;
+                        timerthreee = 4;
                         dice = GetRandomValue(2,7);
                     }
             }
@@ -155,7 +164,7 @@ int main() {
                     }
                 }
             else {
-                    ClearBackground(SKYBLUE);
+                    ClearBackground(DARKBLUE);
                     DrawText(TextFormat("time:%.1f",gametimer),20,20,20,BLACK);
                     DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
                     DrawRectangleRec(grond,ORANGE);
@@ -174,7 +183,7 @@ int main() {
             EndDrawing();
 
         }
-    }
+
     UnloadTexture(elevencoin);
     UnloadTexture(crank);
     UnloadTexture(purpleguy);
