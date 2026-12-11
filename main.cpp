@@ -6,8 +6,8 @@ const int screenwidth = 800;
 const int screenheight = 600;
 const int FPS =  60;
 Vector2 velocity = {0.0f,0.0f};
-float speed = 5.0f;
-float jumpforce = -600.0f;
+float speed = 7.0f;
+float jumpforce = -700.0f;
 float g = 980.0f;
 float warning = 0;
 int crankometer = 1;
@@ -54,7 +54,7 @@ int main() {
         }
         warning += dt;
         //some movement
-        if (IsKeyDown(KEY_D))plyerpos.x += speed * (crankometer+1)/2;
+        if (IsKeyDown(KEY_D))plyerpos.x += speed * crankometer/2;
         if (IsKeyDown(KEY_A))plyerpos.x -= speed * crankometer/2;
         contimer += dt;
 
@@ -95,7 +95,7 @@ int main() {
         plyerpos.x = hitbox.x;
         plyerpos.y  = hitbox.y ;
         if (IsKeyPressed(KEY_SPACE) && jump < 2) {
-            velocity.y = jumpforce;
+            velocity.y = jumpforce*(crankometer * 0.02f);
             jump++;
         }
         //
