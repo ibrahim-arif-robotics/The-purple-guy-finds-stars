@@ -28,10 +28,14 @@ Rectangle coinhit = {300,400,20,20};
 Texture2D crank;
 int main() {
     InitWindow(screenwidth,screenheight,"the platormer");
+    InitAudioDevice();
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0 (1).png");
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     crank = LoadTexture("assets/dial.png");
     SetTargetFPS(FPS);
+    Music mainmusic = LoadMusicStream("assets/mixkit-creepy-tomb-ambience-2500.wav");
+    PlayMusicStream(mainmusic);
+    SetMusicVolume(mainmusic,1.0f);
     dice = GetRandomValue(2,7);
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame-2.png");
     Texture2D cointt = LoadTexture("assets/coins.png");
@@ -44,6 +48,7 @@ int main() {
         velocity.y += g* dt;
         plyerpos.y += velocity.y * dt;
         hitbox.y = plyerpos.y;
+        UpdateMusicStream(mainmusic);
         if (coinscollected < 25) {
             gametimer += dt;
         }
@@ -183,10 +188,11 @@ int main() {
             EndDrawing();
 
         }
-
+    UnloadMusicStream(mainmusic);
     UnloadTexture(elevencoin);
     UnloadTexture(crank);
     UnloadTexture(purpleguy);
     UnloadFont(gmaefont);
     CloseWindow();
+    CloseAudioDevice();
 }
