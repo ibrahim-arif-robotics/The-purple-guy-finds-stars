@@ -7,7 +7,7 @@ const int screenheight = 600;
 const int FPS =  60;
 Vector2 velocity = {0.0f,0.0f};
 float speed = 7.0f;
-float jumpforce = -700.0f;
+float jumpforce = -600.0f;
 float g = 980.0f;
 float warning = 0;
 int crankometer = 1;
@@ -95,7 +95,7 @@ int main() {
         plyerpos.x = hitbox.x;
         plyerpos.y  = hitbox.y ;
         if (IsKeyPressed(KEY_SPACE) && jump < 2) {
-            velocity.y = jumpforce*(crankometer * 0.02f);
+            velocity.y = jumpforce*(1.0f+ crankometer * 0.5f);
             jump++;
         }
         //
