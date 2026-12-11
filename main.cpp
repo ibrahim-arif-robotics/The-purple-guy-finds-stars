@@ -123,7 +123,16 @@ int main() {
                 if (coinscollected >= 25) {
                     ClearBackground(ORANGE);
                     DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
-                    DrawTextEx(gmaefont,TextFormat("%i Highest score:", gscroeb),{600,200},30,8,YELLOW);
+                    DrawTextEx(gmaefont,TextFormat("%i click r to replay    Highest score:", gscroeb),{300,200},30,8,YELLOW);
+                    if (IsKeyPressed(KEY_R)) {
+                        coinscollected = 0;
+                        gametimer = 0;
+                        coinstatus = true;
+                        crankometer =1;
+                        warning =6;
+                        contimer = 0;
+                        dice = GetRandomValue(2,7);
+                    }
             }
                  else {
                 if (crankometer ==  11)
