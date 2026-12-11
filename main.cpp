@@ -22,7 +22,7 @@ Rectangle lonelyplatform = {300,300,100,20};
 Rectangle coin = {300,400,40,30};
 float contimer  = 0;
 bool coinstatus = true;
-int coinscollected = 0;
+int coinscollected = 25;
 Rectangle coinhit = {300,400,20,20};
 Texture2D crank;
 int main() {
@@ -123,8 +123,8 @@ int main() {
                 if (coinscollected >= 25) {
                     ClearBackground(ORANGE);
                     DrawTextEx(gmaefont,"You WON! :) ",{230,110},50,3,WHITE);
-                    DrawTextEx(gmaefont,TextFormat("%i click r to replay    Highest score:", gscroeb),{300,250},25,3,YELLOW);
-                    DrawTextEx(gmaefont,TextFormat("%i Your time", gametimer),{300,300},25,3,YELLOW);
+                    DrawTextEx(gmaefont,TextFormat("%i click r to replay    Highest score:", gscroeb),{200,250},25,3,YELLOW);
+                    DrawTextEx(gmaefont,TextFormat("%i  click r to replay   Your time", gametimer),{200,300},25,3,YELLOW);
                     if (IsKeyPressed(KEY_R)) {
                         coinscollected = 0;
                         gametimer = 0;
