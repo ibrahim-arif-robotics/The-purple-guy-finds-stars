@@ -11,6 +11,7 @@ float jumpforce = -642.0f;
 float g = 980.0f;
 float warning = 0;
 int crankometer = 1;
+int cs = 0;
 float timerthreee = 0.0f;
 bool ground = false;
 float dice = 3.0f;
@@ -27,7 +28,7 @@ int coinscollected = 0;
 Rectangle coinhit = {300,400,20,20};
 Texture2D crank;
 int main() {
-    InitWindow(screenwidth,screenheight,"the platormer");
+    InitWindow(800,600,"the platormer");
     InitAudioDevice();
     Texture2D purpleguy = LoadTexture("assets/pixil-frame-0 (1).png");
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
@@ -166,7 +167,7 @@ int main() {
                     DrawTextEx(gmaefont,"cOlLeCT 25  STARS!!!!!!",{467,30},25,5,YELLOW);
                     DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                     DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
-                    DrawText("Btw the E and q key lets you change the dial",20,336,13,BLACK);
+                    DrawText("Btw the E and q key lets you change the dial",20,336,15,BLACK);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
                     DrawTextureEx(crank,{20,360},0,2.0F,WHITE);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(RED,1.0F));
@@ -185,7 +186,7 @@ int main() {
                     DrawText(TextFormat("%i/25",coinscollected),600,60,20,YELLOW);
                     DrawTextureEx(purpleguy,plyerpos,0,4,WHITE);
                     DrawRectangleRec(lonelyplatform, MAROON);
-                    DrawText("Btw the E and q key lets you change the dial",20,336,10,BLACK);
+                    DrawText("Btw the E and q key lets you change the dial",20,336,15,BLACK);
                     DrawText(TextFormat("%i",crankometer),65,400,25,Fade(BLACK,1.0F));
                     if (coinstatus == true ) {
                         DrawTexture(cointt,coinhit.x,coinhit.y,WHITE);
