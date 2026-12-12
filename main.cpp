@@ -34,11 +34,11 @@ int main() {
     Font gmaefont = LoadFont("assets/augiepixel.ttf");
     crank = LoadTexture("assets/dial.png");
     SetTargetFPS(FPS);
-    Music mainmusic = LoadMusicStream("assets/mixkit-creepy-tomb-ambience-2500.wav");
+    Music mainmusic = LoadMusicStream("assets/echoes_of_lumen-horror-ambient-dark-atmosphere-586983.mp3");
     PlayMusicStream(mainmusic);
     SetMusicVolume(mainmusic,1.0f);
     dice = GetRandomValue(2,7);
-    Sound cointerr   = LoadSound("assets/mixkit-space-coin-win-notification-271.wav");
+    Sound cointerr   = LoadSound("assets/chieuk-coin-257878.mp3");
     Texture2D elevencoin  = LoadTexture("assets/pixil-frame-2.png");
     Texture2D cointt = LoadTexture("assets/coins.png");
     Rectangle hitbox = {200,500,102,182};

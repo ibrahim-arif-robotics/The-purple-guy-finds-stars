@@ -16,7 +16,7 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(raylib)
 
-add_executable(raylibgamejamgame_msg main.cpp)
+add_executable(raylibgamejamgame_msg WIN32 main.cpp)
 
 target_link_libraries(raylibgamejamgame_msg PRIVATE raylib)
 
