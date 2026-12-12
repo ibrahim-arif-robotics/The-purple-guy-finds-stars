@@ -74,10 +74,14 @@ int main() {
         if (coinstatus == false && contimer >=3 ) {
             coinstatus = true;
             contimer = 0;
-            coinhit.x = GetRandomValue(40,400);
+            coinhit.x = GetRandomValue(40,720);
             coinhit.y = GetRandomValue(40,400);
             while (CheckCollisionRecs(lonelyplatform,coinhit)) {
-                coinhit.x = GetRandomValue(40,400);
+                coinhit.x = GetRandomValue(40,720);
+                coinhit.y = GetRandomValue(40,400);
+            }
+            while (CheckCollisionRecs(hitbox,coinhit)) {
+                coinhit.x = GetRandomValue(40,720);
                 coinhit.y = GetRandomValue(40,400);
             }
         }
@@ -192,6 +196,7 @@ int main() {
 
         }
     UnloadSound(cointerr);
+
     UnloadMusicStream(mainmusic);
     UnloadTexture(elevencoin);
     UnloadTexture(crank);
