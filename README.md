@@ -27,6 +27,14 @@ The repository includes the Git commit history, documentng the game's devlopment
 
 (https://github.com/ibrahim-arif-robotics/The-purple-guy-finds-stars/commits/master/)
 
+# Installation
+
+1. Extract the downloaded zip file
+2. Open the extracted folder
+3. Keep the assets folder with the game executable
+4. Run raylibgamejamgame_msg.exe to start the game
+5. important please dont separate the executable from the assets folder the game needs these files to run properly.
+
 ## License
 
 Apache 2.0
